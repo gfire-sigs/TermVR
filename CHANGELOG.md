@@ -6,7 +6,22 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.30.10002026112300`.
+This section tracks changes staged on `main` after `0.30.10012026112302`.
+
+---
+
+## [0.30.10012026112302]
+
+This release (`versionCode` `303000010`) upgrades `gvx` to `v0.30.10012026112302` (`71dd9cd4097d`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible.
+
+### Runtime upgrade to `gvx` `v0.30.10012026112302`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.30.10002026112300` to `v0.30.10012026112302` (`71dd9cd4097d`), syncing upstream `gVisor` to `release-20261123.2` (`32782732de2d`). This upgrade adds upstream VFS Landlock foundations, `SIOCSIFFLAGS` support, and `systrap` seccomp listener hardening.
+
+- Bundled `gvx` `v0.30.10012026112302` (`71dd9cd4097d`) synced to `gVisor` `release-20261123.2` (`32782732de2d`, `gvx#321`).
+- Implemented VFS `LandlockSlot` and `WalkAncestors` on `hostfs`, `ext4lite`, and `rpcfs`, recognized `ext4` and `hostfs` in overlay inode identity, and marked the stdio mount `Internal` (`gvx#321`).
+- Allowed `hostfs` named `utimensat(AT_SYMLINK_NOFOLLOW)` under Linux seccomp, aligned `IFLA_OPERSTATE` with `IFF_RUNNING`, and preserved `LinkKind.Flags` such as `IFF_NOARP` across `SIOCSIFFLAGS` (`gvx#321`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.30.10012026112302`.
 
 ---
 

@@ -1,0 +1,4 @@
+TermVR 0.30.10012026112302 upgrades the bundled gvx runtime to v0.30.10012026112302.
+- Syncs upstream gVisor to release-20261123.2 with VFS Landlock foundations, SIOCSIFFLAGS, and systrap seccomp hardening (gvx#321).
+- Adds LandlockSlot and WalkAncestors on hostfs, ext4lite, and rpcfs, plus overlay ext4/hostfs hard-link identity and internal stdio mount parity.
+- Preserves hostfs utimensat seccomp rules, IFF_RUNNING operstate, and WireGuard IFF_NOARP flags.
