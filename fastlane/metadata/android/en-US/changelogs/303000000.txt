@@ -1,0 +1,4 @@
+TermVR 0.30.10002026112300 upgrades the bundled gvx runtime to v0.30.10002026112300.
+- Adds host-to-guest Unix socket forwarding across all network modes (gvx#318, gvx#320).
+- Fixes propagated-mount EBUSY delays and dangling mounts during docker:dind BuildKit startup (gvx#314, gvx#319).
+- Prevents seccomp SIGSYS on host Unix socket teardown and drops misleading Android systrap warnings (gvx#312, gvx#313, gvx#315, gvx#316).

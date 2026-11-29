@@ -6,7 +6,22 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.29.10002026112300`.
+This section tracks changes staged on `main` after `0.30.10002026112300`.
+
+---
+
+## [0.30.10002026112300]
+
+This release (`versionCode` `303000000`) upgrades `gvx` to `v0.30.10002026112300` (`274e6ea9e9f4`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible.
+
+### Runtime upgrade to `gvx` `v0.30.10002026112300`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.29.10002026112300` to `v0.30.10002026112300` (`274e6ea9e9f4`), keeping `gVisor` `release-20261123.0` (`83df8eae069e`). This upgrade adds host-to-guest Unix socket forwarding and fixes Sentry VFS unmount delays in `docker:dind`.
+
+- Bundled `gvx` `v0.30.10002026112300` (`274e6ea9e9f4`), adding host-to-guest Unix stream socket forwarding across all network modes (`gvx#318`, `gvx#320`).
+- Fixed Sentry `UmountAt` busy checks on propagated mounts, eliminating `userxattr-check` `EBUSY` delays and dangling mounts during `docker:dind` BuildKit startup (`gvx#314`, `gvx#319`).
+- Prevented `SIGSYS` on locked-down host Unix socket teardown and dropped misleading missing-hypervisor warnings on Linux and Android `systrap` (`gvx#312`, `gvx#313`, `gvx#315`, `gvx#316`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.30.10002026112300`.
 
 ---
 
