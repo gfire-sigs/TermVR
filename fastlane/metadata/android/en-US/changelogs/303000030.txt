@@ -1,0 +1,4 @@
+TermVR 0.30.10032026113000 upgrades the bundled gvx runtime to v0.30.10032026113000.
+- Syncs upstream gVisor to release-20261130.0 with overlay noxattr fixes, pgalloc DisableSeekData, and netstack port hardening (gvx#323).
+- Adopts systrap seccomp listener ownership with idle-stub FD cleanup, PTRACE_O_TRACEFORK stub creation, and sysmsg stack budget tracking.
+- Preserves existing profiles, workspaces, and ext4lite volumes across the runtime upgrade.

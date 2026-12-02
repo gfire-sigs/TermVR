@@ -6,7 +6,22 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.30.10012026112302`.
+This section tracks changes staged on `main` after `0.30.10032026113000`.
+
+---
+
+## [0.30.10032026113000]
+
+This release (`versionCode` `303000030`) upgrades `gvx` to `v0.30.10032026113000` (`20ad96f1ceec`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible.
+
+### Runtime upgrade to `gvx` `v0.30.10032026113000`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.30.10012026112302` to `v0.30.10032026113000` (`20ad96f1ceec`), syncing upstream `gVisor` to `release-20261130.0` (`849d8c12510f`). This upgrade brings overlay `noxattr` probing fixes, `pgalloc` `DisableSeekData` support, and Linux `systrap` seccomp listener ownership hardening.
+
+- Bundled `gvx` `v0.30.10032026113000` (`20ad96f1ceec`) synced to `gVisor` `release-20261130.0` (`849d8c12510f`, `gvx#323`).
+- Adopted `systrap` `seccompNotifyFDs` ownership tracking with idle-stub FD cleanup, `PTRACE_O_TRACEFORK` stub creation, and `sysmsg` stack budget tracking (`gvx#323`).
+- Included upstream overlay `noxattr` and `noxattrInconclusive` rename handling, `pgalloc` `DisableSeekData`, and netstack ephemeral port hardening (`gvx#323`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.30.10032026113000`.
 
 ---
 
