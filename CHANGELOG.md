@@ -6,7 +6,22 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.30.10032026113000`.
+This section tracks changes staged on `main` after `0.30.10042026113000`.
+
+---
+
+## [0.30.10042026113000]
+
+This release (`versionCode` `303000040`) upgrades `gvx` to `v0.30.10042026113000` (`0e4cb2b8e57d`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible.
+
+### Runtime upgrade to `gvx` `v0.30.10042026113000`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.30.10032026113000` to `v0.30.10042026113000` (`0e4cb2b8e57d`). This upgrade fixes Linux and Android seccomp `SIGSYS` crashes when reaping or killing pre-lockdown helper processes under host lockdown.
+
+- Bundled `gvx` `v0.30.10042026113000` (`0e4cb2b8e57d`, `gvx#322`, `gvx#325`).
+- Added narrow Linux seccomp rules for `waitid(P_PIDFD, ..., WEXITED)`, fallback `waitid(P_PID, ..., WEXITED|WNOWAIT)` with `wait4`, `pidfd_send_signal(SIGKILL)`, and pinned helper `kill(SIGKILL)` while keeping `pidfd_open` and `clone(CLONE_PIDFD)` blocked (`gvx#325`).
+- Removed an unnecessary stderr pipe and copy goroutine from the boot `--unix-forward` helper (`gvx#325`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.30.10042026113000`.
 
 ---
 

@@ -1,0 +1,4 @@
+TermVR 0.30.10042026113000 upgrades the bundled gvx runtime to v0.30.10042026113000.
+- Fixes Linux and Android seccomp SIGSYS crashes when reaping or stopping pre-lockdown helpers under host lockdown (gvx#322, gvx#325).
+- Removes an extra stderr pipe and copy goroutine from the boot unix-forward helper.
+- Preserves existing profiles, workspaces, and ext4lite volumes across the runtime upgrade.
