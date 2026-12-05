@@ -6,7 +6,23 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.30.10042026113000`.
+This section tracks changes staged on `main` after `0.31.10002026113000`.
+
+---
+
+## [0.31.10002026113000]
+
+This release (`versionCode` `303100000`) upgrades `gvx` to `v0.31.10002026113000` (`695fbb7e9c4d`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible.
+
+### Runtime upgrade to `gvx` `v0.31.10002026113000`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.30.10042026113000` to `v0.31.10002026113000` (`695fbb7e9c4d`). This upgrade improves Linux kernel compatibility for `k3s`, `kubelet`, `kube-proxy`, and CNI bridge plugins.
+
+- Bundled `gvx` `v0.31.10002026113000` (`695fbb7e9c4d`, `gvx#327`, `gvx#328`, `gvx#329`, `gvx#330`).
+- Implemented `SOL_NETLINK` `NETLINK_CAP_ACK`, `NETLINK_EXT_ACK`, and `NETLINK_NO_ENOBUFS` with full aligned request echoing on uncapped `NLMSG_ERROR` replies (`gvx#327`).
+- Enforced bridge port isolation (`BR_ISOLATED`) and hairpin mode (`BR_HAIRPIN_MODE`) with `AF_BRIDGE` `IFLA_PROTINFO`, `IFLA_INFO_SLAVE_DATA`, `IFLA_MASTER=0`, and `NLA_F_NESTED` parity (`gvx#328`).
+- Added cgroup v2 `memory.min`, `memory.low`, `memory.swap.*`, `memory.events.local`, `cpu.max.burst`, `cpu.idle`, and `cpuset.*.effective` controls with `stateify` save and restore (`gvx#329`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.31.10002026113000`.
 
 ---
 

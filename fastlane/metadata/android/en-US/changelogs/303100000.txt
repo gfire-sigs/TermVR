@@ -1,0 +1,5 @@
+TermVR 0.31.10002026113000 upgrades the bundled gvx runtime to v0.31.10002026113000.
+- Fixes netlink error framing and SOL_NETLINK options for vishvananda/netlink v1.3.2+ (gvx#327).
+- Adds bridge port isolation and hairpin forwarding with AF_BRIDGE RTNetlink reporting (gvx#328).
+- Adds cgroup v2 memory.min, memory.low, swap, cpu.max.burst, cpu.idle, and cpuset effective files (gvx#329).
+- Preserves existing profiles, workspaces, and ext4lite volumes across the runtime upgrade.
