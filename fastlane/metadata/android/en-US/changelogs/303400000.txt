@@ -1,0 +1,5 @@
+TermVR 0.34.10002026113000 upgrades bundled gvx from v0.31 to v0.34.10002026113000.
+- Accelerates small-file I/O on erofs, overlay, and hostfs with dentry caching and fewer syscalls.
+- Enables docker:dind overlay2, anonymous tmpfs volumes, --tune copy limits, perms=host, and --umask.
+- Adds portable CPU profiles (--cpu-profile), read-only checkpoint restore, and VDSO clock fixes.
+- Preserves existing profiles, workspaces, and ext4lite volumes across the runtime upgrade.

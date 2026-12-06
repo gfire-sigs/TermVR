@@ -6,7 +6,25 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.31.10002026113000`.
+This section tracks changes staged on `main` after `0.34.10002026113000`.
+
+---
+
+## [0.34.10002026113000]
+
+This release (`versionCode` `303400000`) upgrades `gvx` to `v0.34.10002026113000` (`1b66500c0845`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible.
+
+### Runtime upgrade to `gvx` `v0.34.10002026113000`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.31.10002026113000` to `v0.34.10002026113000` (`1b66500c0845`). This upgrade combines upstream `v0.32`, `v0.33`, and `v0.34` changes across small-file throughput, `overlay2` container storage, portable checkpoints, and cross-platform stability.
+
+- Bundled `gvx` `v0.34.10002026113000` (`1b66500c0845`), incorporating upstream `v0.32`, `v0.33`, and `v0.34` runtime updates (`gvx#331` to `gvx#365`).
+- Accelerated small-file I/O on `erofs`, `overlay`, and `hostfs` with reader reuse, cached dentries, `RWMutex` lookups, and fewer `.gvx_meta` syscalls (`gvx#356`, `gvx#358`, `gvx#359`, `gvx#363`, `gvx#365`).
+- Enabled `docker:dind` `overlay2` support, anonymous `tmpfs` volumes, sysfs links for `node0` CPUs, and read-only host lowers on `MountOverlay` (`gvx#331`, `gvx#335`, `gvx#336`, `gvx#345`, `gvx#347`).
+- Added opt-in Unix `perms=host` passthrough, per-sandbox `--umask`, and `--tune` limits for copies of anonymous image volumes (`gvx#337`, `gvx#349`, `gvx#351`).
+- Added portable CPU profiles (`--cpu-profile`), read-only restore for checkpoint bundles, and the upstream `snapshotimage` builder (`gvx#352`, `gvx#353`).
+- Included upstream `hvf`, `whpx`, and Windows `systrap` fixes for VDSO clocks, guest `AT_HWCAP` parity, and residency contention (`gvx#332`, `gvx#340`, `gvx#354`, `gvx#357`, `gvx#362`, `gvx#364`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.34.10002026113000`.
 
 ---
 
