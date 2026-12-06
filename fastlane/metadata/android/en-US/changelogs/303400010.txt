@@ -1,0 +1,4 @@
+TermVR 0.34.10012026113000 upgrades the bundled gvx runtime to v0.34.10012026113000.
+- Fixes slimlink overlay builds under GOMODCACHE Go toolchains (gvx#367, gvx#371).
+- Improves upstream parity probe failure logging and JVM timed-wait verification (gvx#369, gvx#370, gvx#371).
+- Preserves existing profiles, workspaces, and ext4lite volumes across the runtime upgrade.

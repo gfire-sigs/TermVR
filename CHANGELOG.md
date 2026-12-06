@@ -6,7 +6,22 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.34.10002026113000`.
+This section tracks changes staged on `main` after `0.34.10012026113000`.
+
+---
+
+## [0.34.10012026113000]
+
+This release (`versionCode` `303400010`) upgrades `gvx` to `v0.34.10012026113000` (`eeeab646e9cd`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible.
+
+### Runtime upgrade to `gvx` `v0.34.10012026113000`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.34.10002026113000` to `v0.34.10012026113000` (`eeeab646e9cd`). This patch release fixes `slimlink` overlay builds under `GOMODCACHE` toolchains and hardens upstream diagnostics and timer gates.
+
+- Bundled `gvx` `v0.34.10012026113000` (`eeeab646e9cd`, `gvx#367`, `gvx#369`, `gvx#370`, `gvx#371`).
+- Isolated `tools/slimlink` patched `cmd/link` builds using `<GOROOT>/bin/go`, `GOTOOLCHAIN=local`, and temporary `GOPATH` and `GOMODCACHE` directories (`gvx#367`, `gvx#371`).
+- Improved upstream parity probe failure logging, added `eintrprobe` start markers with a 2-minute watchdog, and extended `TestE2EGateJVM` timed-wait checks (`gvx#369`, `gvx#370`, `gvx#371`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.34.10012026113000`.
 
 ---
 
