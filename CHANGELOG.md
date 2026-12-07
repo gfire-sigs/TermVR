@@ -6,7 +6,24 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.35.10002026113000`.
+This section tracks changes staged on `main` after `0.36.10002026113000`.
+
+---
+
+## [0.36.10002026113000]
+
+This release (`versionCode` `303600000`) upgrades `gvx` to `v0.36.10002026113000` (`e23d2463326d`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible.
+
+### Runtime upgrade to `gvx` `v0.36.10002026113000`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.35.10002026113000` to `v0.36.10002026113000` (`e23d2463326d`). This upgrade cuts `hostfs` NFS round trips, rejects nonzero sub-byte memory limits, and defers Linux KVM `SYS_MMAP` trapping to host lockdown.
+
+- Bundled `gvx` `v0.36.10002026113000` (`e23d2463326d`, `gvx#376`, `gvx#381`, `gvx#382`, `gvx#383`, `gvx#384`, `gvx#386`, `gvx#387`, `gvx#388`).
+- Reduced `hostfs` NFS round trips across file creation, unlinking, workspace startup, and first directory listings (`gvx#376`).
+- Rejected nonzero sub-byte memory values such as `0.5b` in `ParseMemory` instead of rounding them down to zero (`gvx#386`).
+- Switched Linux `--backend=auto` back to `systrap` and deferred `linux/amd64` KVM `SYS_MMAP` trapping to host lockdown (`gvx#383`, `gvx#388`).
+- Added automated documentation reference checks, Tier 2 sibling indexing, and a Box64 ARM64 recipe (`gvx#381`, `gvx#382`, `gvx#384`, `gvx#387`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.36.10002026113000`.
 
 ---
 

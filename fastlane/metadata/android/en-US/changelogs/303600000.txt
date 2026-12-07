@@ -1,0 +1,5 @@
+TermVR 0.36.10002026113000 upgrades the bundled gvx runtime to v0.36.10002026113000.
+- Cuts hostfs NFS round trips for create, unlink, startup, and first listings (gvx#376).
+- Rejects nonzero sub-byte memory sizes in ParseMemory (gvx#386).
+- Switches Linux auto backend to systrap and defers KVM mmap trapping to lockdown (gvx#383, gvx#388).
+- Preserves existing profiles, workspaces, and ext4lite volumes across the upgrade.
