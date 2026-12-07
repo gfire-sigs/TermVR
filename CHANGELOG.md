@@ -6,7 +6,24 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.34.10012026113000`.
+This section tracks changes staged on `main` after `0.35.10002026113000`.
+
+---
+
+## [0.35.10002026113000]
+
+This release (`versionCode` `303500000`) upgrades `gvx` to `v0.35.10002026113000` (`9b0e61096f86`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible.
+
+### Runtime upgrade to `gvx` `v0.35.10002026113000`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.34.10012026113000` to `v0.35.10002026113000` (`9b0e61096f86`). This upgrade adds the Linux `kvm` execution backend, `--user=host` identity passthrough, Linux `hostfs` `symlinks=host` mode, and `scratch` overlay mounts.
+
+- Bundled `gvx` `v0.35.10002026113000` (`9b0e61096f86`, `gvx#372`, `gvx#373`, `gvx#374`, `gvx#375`, `gvx#377`, `gvx#379`).
+- Added `--backend=kvm` on 4 KB Linux hosts while keeping `systrap` on 16 KB kernels, Android, and guest VMs (`gvx#373`).
+- Added `--user=host` passthrough for guest UID, GID, and supplementary groups across run, exec, cp, and restore (`gvx#375`).
+- Added Linux `hostfs` `symlinks=host` exposure and `overlay` `perms=host`, `symlinks=`, and `scratch` mount options (`gvx#374`, `gvx#377`).
+- Fixed a `k3s` multi-node ServiceAccount readiness race in upstream tests (`gvx#372`, `gvx#379`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.35.10002026113000`.
 
 ---
 

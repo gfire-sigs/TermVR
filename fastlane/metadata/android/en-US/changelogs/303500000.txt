@@ -1,0 +1,4 @@
+TermVR 0.35.10002026113000 upgrades the bundled gvx runtime to v0.35.10002026113000.
+- Adds Linux kvm backend support while keeping systrap on Android and 16 KB kernels (gvx#373).
+- Adds --user=host identity passthrough, hostfs symlinks=host, and overlay scratch mounts (gvx#374, gvx#375, gvx#377).
+- Preserves existing profiles, workspaces, and ext4lite volumes across the runtime upgrade.
