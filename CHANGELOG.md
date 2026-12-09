@@ -6,7 +6,24 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.36.10002026113000`.
+This section tracks changes staged on `main` after `0.37.10002026120700`.
+
+---
+
+## [0.37.10002026120700]
+
+This release (`versionCode` `303700000`) upgrades `gvx` to `v0.37.10002026120700` (`199c1285c813`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible. Recreate checkpoint snapshots saved on `0.36.x` before restoring on `0.37.x` because upstream `net/netip` changes update serialized network state.
+
+### Runtime upgrade to `gvx` `v0.37.10002026120700`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.36.10002026113000` to `v0.37.10002026120700` (`199c1285c813`). This upgrade syncs upstream gVisor to `release-20261207.0` and ships lifecycle, networking, filesystem, and `-race` lockdown fixes.
+
+- Bundled `gvx` `v0.37.10002026120700` (`199c1285c813`, `gvx#392` through `gvx#449`).
+- Synced upstream gVisor from `release-20261130.0` to `release-20261207.0` (`477588b4b4be`), migrating netstack addresses to `net/netip` and updating `overlay` and VFS lookup hooks (`gvx#447`).
+- Hardened `Sandbox.Close`, control stream cancellation, guest TCP relay drain before checkpoints, and CLI network-mode validation (`gvx#407`, `gvx#413`, `gvx#430`, `gvx#436`, `gvx#442`, `gvx#448`).
+- Hardened TCP bind overlap checks, `TIME_WAIT` reopening, EDNS UDP payload bounds, restored `eth0` prefixes, and UDP loopback reprobes (`gvx#412`, `gvx#419`, `gvx#425`, `gvx#426`, `gvx#427`, `gvx#435`).
+- Fixed `ext4lite` flush flags, `rpcfs` `O_TRUNC` and `O_APPEND` behavior, `futex` concurrent wakeups, ARM64 ASID sizing, and `-race` lockdown and KVM checks (`gvx#392`, `gvx#405`, `gvx#416`, `gvx#420`, `gvx#434`, `gvx#449`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.37.10002026120700`.
 
 ---
 

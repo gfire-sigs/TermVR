@@ -10,7 +10,7 @@
   {
     "id": "gvx",
     "name": "gvx User-Space Linux Sandbox",
-    "version": "v0.36.10002026113000",
+    "version": "v0.37.10002026120700",
     "spdxId": "Apache-2.0",
     "repositoryUrl": "https://github.com/gfire-sigs/gvx",
     "assetFile": "gvx.txt"

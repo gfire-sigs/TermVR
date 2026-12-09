@@ -1,0 +1,5 @@
+TermVR 0.37.10002026120700 upgrades the bundled gvx runtime to v0.37.10002026120700.
+- Syncs upstream gVisor to release-20261207.0 with net/netip migration (gvx#447).
+- Fixes Sandbox.Close, control streams, futex wakeups, and networking edge cases.
+- Fixes ext4lite flush flags, rpcfs truncate/append, and ARM64 ASID sizing.
+- Preserves profiles, workspaces, and ext4lite volumes; recreate 0.36.x checkpoint snapshots.
