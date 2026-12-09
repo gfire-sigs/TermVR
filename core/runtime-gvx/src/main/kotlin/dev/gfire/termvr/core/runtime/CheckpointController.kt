@@ -438,7 +438,7 @@ class CheckpointController(
     }
 
     companion object {
-        const val DEFAULT_GVX_VERSION: String = "v0.37.10002026120700"
+        const val DEFAULT_GVX_VERSION: String = "v0.38.10002026120701"
         const val CONNECT_WRITE_TIMEOUT_MS: Int = 2_000
         const val CHECKPOINT_READ_TIMEOUT_MS: Int = 60_000
         const val FREE_SPACE_SAFETY_MULTIPLIER: Double = 1.2

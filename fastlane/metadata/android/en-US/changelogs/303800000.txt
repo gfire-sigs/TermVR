@@ -1,0 +1,5 @@
+TermVR 0.38.10002026120701 upgrades gvx to v0.38.10002026120701 and Go to 1.27.5.
+- Adds noatime support for ext4lite volumes across mounts and checkpoints (gvx#390).
+- Syncs upstream gVisor to release-20261207.1 with tightened seccomp filters (gvx#470).
+- Hardens lockdown, NAT targets, hostfs unmaps, and systrap sub-blocks.
+- Keeps profiles, workspaces, and ext4lite volumes compatible; cold-boots older checkpoints.

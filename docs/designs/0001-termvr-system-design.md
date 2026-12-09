@@ -408,7 +408,7 @@ The table below lists all structural, build, metadata, and governance files comm
 | `core/terminal-ui/src/main/AndroidManifest.xml` | `:core:terminal-ui` | Minimal manifest for the `:core:terminal-ui` Android library namespace. |
 | `core/runtime-gvx/build.gradle.kts` | `:core:runtime-gvx` | Sandbox supervisor, DNS proxy, multiplexer client, and foreground service module. |
 | `core/runtime-gvx/src/main/AndroidManifest.xml` | `:core:runtime-gvx` | Minimal manifest for the `:core:runtime-gvx` supervisor namespace. |
-| `guest/termvr-agent/go.mod` | `guest/termvr-agent` | Standalone zero-dependency Go `1.27.4` module (`dev.gfire.termvr/guest/termvr-agent`). |
+| `guest/termvr-agent/go.mod` | `guest/termvr-agent` | Standalone zero-dependency Go `1.27.5` module (`dev.gfire.termvr/guest/termvr-agent`). |
 | `scripts/source-lock.json` | Build & Provenance | Exact commit SHAs and SPDX licenses for `gvx`, `ghostty`, `freetype`, `harfbuzz`, and bundled fonts. |
 | `fdroid/dev.gfire.termvr.yml` | F-Droid Metadata | Source-built F-Droid recipe with `prebuild:` external toolchain prefetch, `build:` offline native compilation, and `arm64-v8a` ABI. |
 | `fastlane/metadata/android/en-US/*.txt` | Store Metadata | F-Droid title, 80-character summary, and plain-text long description. |
@@ -1041,7 +1041,7 @@ Five gated `HOST_RPC` operations (`op = 1..5`) run over stream `0`:
 
 `fdroid/dev.gfire.termvr.yml` sets `subdir: app`, `gradleProps: termvrAbis=arm64-v8a`, and resolves all five upstream commits from `scripts/source-lock.json` without unregistered `srclibs`. It separates network prefetching from offline compilation so F-Droid's `scanner` inspects a binary-free source tree:
 
-- **Phase 1 (`prebuild: ../scripts/provision-toolchains-and-vendor.sh --all-sources --toolchains-dir /tmp/termvr-toolchains`)**: Runs before F-Droid's `scanner` step and writes all caches outside the repository tree. Verifies `git rev-parse HEAD` of `gvx`, `ghostty`, `freetype`, `harfbuzz`, and `termvr_fonts` against `scripts/source-lock.json`; downloads `SHA-256`-pinned Go `1.27.4`, Zig `0.17.0`, and `TermVRMonoNF-TTF.zip` archives if absent; verifies `TermVRMonoNF-Regular.ttf` against `ttf_sha256`; populates `gvx/vendor` via `go mod vendor`; and populates Zig's package cache via `zig build --fetch`.
+- **Phase 1 (`prebuild: ../scripts/provision-toolchains-and-vendor.sh --all-sources --toolchains-dir /tmp/termvr-toolchains`)**: Runs before F-Droid's `scanner` step and writes all caches outside the repository tree. Verifies `git rev-parse HEAD` of `gvx`, `ghostty`, `freetype`, `harfbuzz`, and `termvr_fonts` against `scripts/source-lock.json`; downloads `SHA-256`-pinned Go `1.27.5`, Zig `0.17.0`, and `TermVRMonoNF-TTF.zip` archives if absent; verifies `TermVRMonoNF-Regular.ttf` against `ttf_sha256`; populates `gvx/vendor` via `go mod vendor`; and populates Zig's package cache via `zig build --fetch`.
 - **Phase 2 (`build: ../scripts/build-native-deps.sh --abi arm64-v8a --toolchains-dir /tmp/termvr-toolchains`)**: Runs after `scanner` and compiles completely offline:
   - Compiles `librungvx.so` into `core/runtime-gvx/src/main/jniLibs/<abi>/librungvx.so` via `gvx` `tools/slimlink` (DCE-only overlay linker keeping standard `pclntab`):
     - On `arm64-v8a`: `CGO_ENABLED=0 GOOS=android GOARCH=arm64 slimlink -- -mod=vendor -trimpath -buildvcs=false -buildmode=pie -ldflags="-s -w -buildid=" ./cmd/rungvx`.

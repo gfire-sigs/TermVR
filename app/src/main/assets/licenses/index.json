@@ -10,7 +10,7 @@
   {
     "id": "gvx",
     "name": "gvx User-Space Linux Sandbox",
-    "version": "v0.37.10002026120700",
+    "version": "v0.38.10002026120701",
     "spdxId": "Apache-2.0",
     "repositoryUrl": "https://github.com/gfire-sigs/gvx",
     "assetFile": "gvx.txt"
@@ -42,7 +42,7 @@
   {
     "id": "go-stdlib",
     "name": "Go Standard Library & Runtime",
-    "version": "1.27.4",
+    "version": "1.27.5",
     "spdxId": "BSD-3-Clause",
     "repositoryUrl": "https://go.googlesource.com/go",
     "assetFile": "go-stdlib.txt"

@@ -6,7 +6,25 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.37.10002026120700`.
+This section tracks changes staged on `main` after `0.38.10002026120701`.
+
+---
+
+## [0.38.10002026120701]
+
+This release (`versionCode` `303800000`) upgrades `gvx` to `v0.38.10002026120701` (`e0ff2f2f0c0b`) and Go to `1.27.5`. All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible. `TermVR` supersedes checkpoints saved by earlier `gvx` releases and starts a clean cold boot on first launch.
+
+### Runtime upgrade to `gvx` `v0.38.10002026120701` and Go `1.27.5`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.37.10002026120700` to `v0.38.10002026120701` (`e0ff2f2f0c0b`). This upgrade adds `noatime` support for `ext4lite` volumes, syncs upstream gVisor `release-20261207.1`, upgrades Go to `1.27.5`, and ships security and stability fixes.
+
+- Bundled `gvx` `v0.38.10002026120701` (`e0ff2f2f0c0b`, `gvx#390`, `gvx#433`, `gvx#446`, `gvx#450` through `gvx#471`, and `gvx#479`).
+- Added `noatime` support for `ext4lite` volumes across startup mounts, runtime attachment, and checkpoint manifests (`gvx#390`).
+- Synced upstream gVisor to `release-20261207.1` (`16a404ab5cda`) with tightened `madvise(2)`, AIO, and `fcntl(F_SETFL)` seccomp filters (`gvx#470`).
+- Upgraded the pinned Go toolchain in `TermVR`, `guest/termvr-agent`, and `librungvx.so` builds from `1.27.4` to `1.27.5` (`gvx#469`).
+- Hardened Landlock mounts, extension lockdown grants, outbound NAT targets, `AF_UNIX` EOF credentials, `hostfs` unmaps, 16 KB `cowprobe` bounds, and `systrap` sub-blocks (`gvx#433`, `gvx#458` through `gvx#467`).
+- Reduced overhead in OCI metadata, `hostfs` revalidation, UDP DNS, and host certificate collection (`gvx#450`, `gvx#468`, `gvx#471`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `scripts/provision-toolchains-and-vendor.sh`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.38.10002026120701` and Go `1.27.5`.
 
 ---
 

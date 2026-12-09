@@ -14,9 +14,9 @@ Repo: https://github.com/gfire-sigs/TermVR.git
 Binaries: https://github.com/gfire-sigs/TermVR/releases/download/v%v/TermVR-v%v-arm64-v8a.apk
 
 Builds:
-  - versionName: 0.37.10002026120700
-    versionCode: 303700000
-    commit: v0.37.10002026120700
+  - versionName: 0.38.10002026120701
+    versionCode: 303800000
+    commit: v0.38.10002026120701
     subdir: app
     sudo:
       - apt-get update
@@ -33,5 +33,5 @@ Builds:
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?$
-CurrentVersion: 0.37.10002026120700
-CurrentVersionCode: 303700000
+CurrentVersion: 0.38.10002026120701
+CurrentVersionCode: 303800000
