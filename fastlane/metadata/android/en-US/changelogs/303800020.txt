@@ -1,0 +1,5 @@
+TermVR 0.38.10022026120701 upgrades gvx to v0.38.10022026120701.
+- Fixes systrap SIGSYS startup crashes on Android 12 through early Android 15 (gvx#481).
+- Adds TUN IFF_VNET_HDR, IFF_MULTI_QUEUE, and NETLINK_ROUTE group parity (gvx#490, gvx#501-503).
+- Adds /dev/console, fixes inotify short reads, and hardens checkpoints (gvx#492, gvx#497, gvx#504, gvx#506).
+- Keeps profiles, workspaces, and ext4lite volumes compatible; cold-boots older checkpoints.

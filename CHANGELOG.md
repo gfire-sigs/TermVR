@@ -6,7 +6,25 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.38.10002026120701`.
+This section tracks changes staged on `main` after `0.38.10022026120701`.
+
+---
+
+## [0.38.10022026120701]
+
+This release (`versionCode` `303800020`) upgrades `gvx` to `v0.38.10022026120701` (`d3ba2bbb34bd`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible. `TermVR` supersedes checkpoints saved by earlier `gvx` releases and starts a clean cold boot on first launch.
+
+### Runtime upgrade to `gvx` `v0.38.10022026120701`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.38.10002026120701` to `v0.38.10022026120701` (`d3ba2bbb34bd`). This upgrade fixes `systrap` `SIGSYS` startup crashes on Android before 15 QPR1, expands TUN and Netlink parity, and improves checkpoint buffering.
+
+- Bundled `gvx` `v0.38.10022026120701` (`d3ba2bbb34bd`, including `gvx#481`, `gvx#488` through `gvx#490`, `gvx#492`, `gvx#496`, `gvx#497`, and `gvx#499` through `gvx#506`).
+- Fixed `systrap` `mseal(2)` startup crashes on Android 12 through early Android 15 by probing `mseal(2)` in a forked child process (`gvx#481`).
+- Added Linux-compatible TUN `IFF_VNET_HDR`, `IFF_MULTI_QUEUE`, checksums, and TCP GSO for VPN and mesh clients (`gvx#502`, `gvx#503`).
+- Added `NETLINK_ROUTE` policy-rule groups (`RTNLGRP_IPV4_RULE`, `RTNLGRP_IPV6_RULE`) and silent `RTNLGRP_NOTIFY` membership for Chromium and routing tools (`gvx#490`, `gvx#501`).
+- Added `/dev/console` (`5:1`), fixed `inotify` short-buffer reads, hardened control-checkpoint serialization, and added NAT egress and Landlock ABI checks (`gvx#488`, `gvx#489`, `gvx#492`, `gvx#499`, `gvx#500`, `gvx#504`, `gvx#505`, `gvx#506`).
+- Replaced contiguous checkpoint stream buffers with chunked storage and clarified unwritable `hostfs` metadata errors (`gvx#496`, `gvx#497`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.38.10022026120701`.
 
 ---
 
