@@ -6,7 +6,23 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.39.10002026120701`.
+This section tracks changes staged on `main` after `0.39.10012026120704`.
+
+---
+
+## [0.39.10012026120704]
+
+This release (`versionCode` `303900010`) upgrades `gvx` to `v0.39.10012026120704` (`dc4073df5315`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible. `TermVR` supersedes checkpoints saved by earlier `gvx` releases and starts a clean cold boot on first launch.
+
+### Runtime upgrade to `gvx` `v0.39.10012026120704`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.39.10002026120701` to `v0.39.10012026120704` (`dc4073df5315`). This upgrade syncs upstream gVisor from `release-20261207.1` (`16a404ab5cda`) to `release-20261207.4` (`be2bd80cce`), bringing `pgalloc`, TUN `buffer.Buffer`, `netfilter`, VFS, and tightened Linux seccomp filter updates.
+
+- Bundled `gvx` `v0.39.10012026120704` (`dc4073df5315`, including `gvx#512`).
+- Synced upstream gVisor to `release-20261207.4` (`be2bd80cce`), adopting immutable `MemoryFile.chunks` publishing and the post-`Destroy` allocation guard in `pgalloc`.
+- Migrated TUN `Read`/`Write` and vnet framing paths to upstream `buffer.Buffer` ownership with a single-view zero-copy fast path, and updated `netfilter` `OwnerMatcherV1` serialization.
+- Updated Linux seccomp filter integration for tightened upstream host filesystem filters (`NoMadvFree: true`, `AT_SYMLINK_NOFOLLOW`, `O_NOCTTY` on dirfd probes) and refreshed `golang.org/x/*` dependencies and license notices.
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.39.10012026120704`.
 
 ---
 

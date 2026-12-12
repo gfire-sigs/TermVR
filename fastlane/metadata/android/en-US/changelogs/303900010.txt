@@ -1,0 +1,4 @@
+TermVR 0.39.10012026120704 upgrades gvx to v0.39.10012026120704.
+- Syncs upstream gVisor from release-20261207.1 to release-20261207.4 (gvx#512).
+- Updates pgalloc, TUN buffer.Buffer framing, netfilter OwnerMatcherV1, and Linux seccomp filter handling.
+- Keeps profiles, workspaces, and ext4lite volumes compatible; cold-boots older checkpoints.
