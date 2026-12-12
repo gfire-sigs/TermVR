@@ -6,7 +6,24 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.38.10022026120701`.
+This section tracks changes staged on `main` after `0.39.10002026120701`.
+
+---
+
+## [0.39.10002026120701]
+
+This release (`versionCode` `303900000`) upgrades `gvx` to `v0.39.10002026120701` (`d57c66665fce`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible. `TermVR` supersedes checkpoints saved by earlier `gvx` releases and starts a clean cold boot on first launch.
+
+### Runtime upgrade to `gvx` `v0.39.10002026120701`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.38.10022026120701` to `v0.39.10002026120701` (`d57c66665fce`). This upgrade adds structured `-net` options with an external L3 Unix socket link mode, a shared `internal/kvspec` CLI parser, Extension SPI v2 device grants with `nvproxy`, and hardened `systrap` `mseal(2)` probing.
+
+- Bundled `gvx` `v0.39.10002026120701` (`d57c66665fce`, including `gvx#452`, `gvx#509`, and `gvx#510`).
+- Added `-net=link,layer=l3,socket=PATH` external L3 Unix socket networking, structured `-net=wg,conf=FILE` and `-net=nat,isolate-lan,policy=FILE,tx-bps=N,rx-bps=N` options, and a shared `internal/kvspec` lexer and parser (`gvx#509`).
+- Deprecated standalone network flags (`-wg-conf`, `-wg-config`, `-isolate-lan`, `--nat-policy-file`, `--net-tx-bps`, `--net-rx-bps`) on `rungvx run` and `rungvx restore` with stderr migration warnings (`gvx#509`).
+- Added Extension SPI v2 host device grants, opt-in Landlock ABI v4 handling for extension host devices, and the `nvproxy` NVIDIA GPU extension (`gvx#452`).
+- Hardened the `systrap` `mseal(2)` probe child process and its regression tests (`gvx#510`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.39.10002026120701`.
 
 ---
 

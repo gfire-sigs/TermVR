@@ -1,0 +1,5 @@
+TermVR 0.39.10002026120701 upgrades gvx to v0.39.10002026120701.
+- Adds structured -net options, external L3 Unix socket link mode, and shared kvspec CLI parsing (gvx#509).
+- Deprecates legacy standalone network flags on rungvx run/restore with migration warnings (gvx#509).
+- Adds SPI v2 device grants, nvproxy GPU extension support, and hardened systrap mseal probing (gvx#452, gvx#510).
+- Keeps profiles, workspaces, and ext4lite volumes compatible; cold-boots older checkpoints.
