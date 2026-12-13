@@ -1,0 +1,5 @@
+TermVR 0.40.10002026120704 upgrades gvx to v0.40.10002026120704.
+- Fixes Android /proc/cpuinfo detection for arm64 guests (gvx#515).
+- Reflects page presence in Sentry SIGSEGV and SIGBUS fault frames (gvx#513).
+- Adds kernel task hooks, Linux 6.18 io_uring UAPI types, and gvx Android 11 updates (gvx#406, gvx#408, gvx#514).
+- Keeps profiles, workspaces, and ext4lite volumes compatible; cold-boots older checkpoints.

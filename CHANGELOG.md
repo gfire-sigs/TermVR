@@ -6,7 +6,24 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.39.10012026120704`.
+This section tracks changes staged on `main` after `0.40.10002026120704`.
+
+---
+
+## [0.40.10002026120704]
+
+This release (`versionCode` `304000000`) upgrades `gvx` to `v0.40.10002026120704` (`59ddf1189493`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible. `TermVR` supersedes checkpoints saved by earlier `gvx` releases and starts a clean cold boot on first launch.
+
+### Runtime upgrade to `gvx` `v0.40.10002026120704`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.39.10012026120704` to `v0.40.10002026120704` (`59ddf1189493`). This upgrade fixes Android `/proc/cpuinfo` detection and reflects page presence in Sentry fault frames. It also adds task hooks in the kernel, `io_uring` UAPI types for Linux 6.18, and Android 11 support in `gvx`.
+
+- Bundled `gvx` `v0.40.10002026120704` (`59ddf1189493`, including `gvx#406`, `gvx#408`, `gvx#513`, `gvx#514`, and `gvx#515`).
+- Fixed `/proc/cpuinfo` parsing on Android hosts so arm64 guests report accurate CPU implementer, architecture, variant, part, and revision fields (`gvx#515`).
+- Updated Sentry fault delivery to reflect page presence in `amd64` `PF_PROT` and `arm64` `ESR` codes across `SIGSEGV` and `SIGBUS` (`gvx#513`).
+- Added atomic pre-exec, exec, and exit task hooks in Sentry and `io_uring` UAPI types for Linux 6.18 (`gvx#406`, `gvx#408`).
+- Lowered the minimum Android API of the upstream `gvx` library to 30 and added the `androidprobe` tool (`gvx#514`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.40.10002026120704`.
 
 ---
 
