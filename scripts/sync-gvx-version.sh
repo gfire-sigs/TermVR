@@ -20,7 +20,7 @@ import urllib.request
 from pathlib import Path
 
 EXPECTED_UPDATE_CHECK_MODE = r"Tags ^v[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?$"
-TAG_RE = re.compile(r"^v([0-9]+)\.([0-9]+)\.([0-9]+)$")
+TAG_RE = re.compile(r"^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
 EXPECT_TAG_RE = re.compile(r"^v[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?$")
 SHA40_RE = re.compile(r"^[0-9a-fA-F]{40}$")
 GITHUB_HTTPS_RE = re.compile(r"^https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?/?$")
@@ -315,7 +315,7 @@ def fetch_latest_upstream_tag(repo: str) -> tuple[str, str]:
 
 
 def replace_exact_once(text: str, pattern: str, replacement: str, label: str) -> str:
-    new_text, count = re.subn(pattern, replacement, text, count=1, flags=re.M)
+    new_text, count = re.subn(pattern, replacement, text, count=0, flags=re.M)
     if count != 1:
         raise SyncError(f"Expected 1 match for {label}, found {count}")
     return new_text
@@ -674,7 +674,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument(
         "--allow-downgrade",
         action="store_true",
-        help="Allow --fetch-latest to sync to a lower versionCode than currently locked",
+        help="Allow syncing to a lower versionCode than currently locked",
     )
     parser.add_argument("--repo", help="Git repository URL or local path for --fetch-latest / commit date lookup")
     parser.add_argument("--commit-date", help="Optional YYYY-MM-DD UTC commit date for non-stamp SemVer fallback")
@@ -705,18 +705,23 @@ def main(argv: list[str]) -> int:
     if args.expect_tag is not None:
         raise SyncError("--expect-tag is only valid with --check")
 
+    current_tag = str(lock.get("sources", {}).get("gvx", {}).get("tag", ""))
+    current_commit = str(lock.get("sources", {}).get("gvx", {}).get("commit", ""))
+    current_rev = int(lock.get("termvr", {}).get("app_revision", 0))
+    current_code = int(lock.get("termvr", {}).get("version_code", 0))
+
     if args.fetch_latest:
         if args.from_tags:
             gvx_tag, gvx_commit = fetch_latest_upstream_tag(repo_url)
         else:
             gvx_tag, gvx_commit = fetch_latest_upstream_release(repo_url)
-        current_tag = str(lock.get("sources", {}).get("gvx", {}).get("tag", ""))
-        current_commit = str(lock.get("sources", {}).get("gvx", {}).get("commit", ""))
-        current_rev = int(lock.get("termvr", {}).get("app_revision", 0))
-        current_code = int(lock.get("termvr", {}).get("version_code", 0))
+        if gvx_tag == current_tag and gvx_commit.lower() != current_commit.lower():
+            raise SyncError(
+                f"Upstream tag {gvx_tag} moved from {current_commit} to {gvx_commit}; refusing silent resync"
+            )
         if args.app_rev is not None:
             app_rev = args.app_rev
-        elif gvx_tag == current_tag and gvx_commit == current_commit:
+        elif gvx_tag == current_tag and gvx_commit.lower() == current_commit.lower():
             app_rev = current_rev
         else:
             app_rev = 0
@@ -732,12 +737,22 @@ def main(argv: list[str]) -> int:
             run_check(repo_root, None)
         return 0
 
-    if args.from_tags or args.allow_downgrade:
-        raise SyncError("--from-tags and --allow-downgrade are only valid with --fetch-latest")
+    if args.from_tags:
+        raise SyncError("--from-tags is only valid with --fetch-latest")
 
     if not args.gvx_tag or not args.gvx_commit:
         raise SyncError("Both --gvx-tag and --gvx-commit are required together")
+    if args.gvx_tag == current_tag and args.gvx_commit.lower() != current_commit.lower():
+        raise SyncError(
+            f"Upstream tag {args.gvx_tag} moved from {current_commit} to {args.gvx_commit}; refusing silent resync"
+        )
     app_rev = 0 if args.app_rev is None else args.app_rev
+    _, candidate_code = compute_versions(args.gvx_tag, args.gvx_commit, app_rev, repo_url, args.commit_date)
+    if not args.allow_downgrade and current_code > 0 and candidate_code < current_code:
+        raise SyncError(
+            f"Refusing downgrade from {current_tag} (versionCode={current_code}) "
+            f"to {args.gvx_tag} (versionCode={candidate_code}); pass --allow-downgrade to override"
+        )
     run_sync(repo_root, args.gvx_tag, args.gvx_commit, app_rev, repo_url, args.commit_date, args.dry_run)
     if not args.dry_run:
         run_check(repo_root, None)

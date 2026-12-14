@@ -1,0 +1,4 @@
+TermVR 0.41.10002026120704 upgrades the embedded gvx runtime to v0.41.10002026120704 (798048b8890a).
+- Hardened hostfs direct mmap, pgalloc restore bounds, kernel log sizing, and CPU quota parsing.
+- Added the pure-Go io_uring engine package and rpcfs side-effect tracking in gvx.
+- Hardened TermVR release keystore checks and version sync safeguards.

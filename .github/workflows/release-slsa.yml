@@ -120,6 +120,7 @@ jobs:
           TERMVR_RELEASE_KEYSTORE_PASS: ${{ secrets.TERMVR_RELEASE_KEYSTORE_PASS }}
         run: |
           set -euo pipefail
+          umask 077
           ABI="${{ matrix.abi }}"
           TAG_NAME="${GITHUB_REF_NAME}"
           SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT}}"
@@ -146,6 +147,10 @@ jobs:
             KEY_ALIAS="${TERMVR_RELEASE_KEY_ALIAS}"
             export SIGNING_PASS="${TERMVR_RELEASE_KEYSTORE_PASS}"
           else
+            if [ "${GITHUB_REPOSITORY}" = "gfire-sigs/TermVR" ]; then
+              echo "TERMVR_RELEASE_KEYSTORE_B64 is required for official gfire-sigs/TermVR releases" >&2
+              exit 1
+            fi
             echo "TERMVR_RELEASE_KEYSTORE_B64 is empty; generating ephemeral fallback keystore in /tmp"
             KEY_ALIAS="termvr-ephemeral"
             export SIGNING_PASS="termvr-ephemeral-$(date +%s)-$$"
@@ -154,8 +159,8 @@ jobs:
               -alias "${KEY_ALIAS}" \
               -keyalg RSA -keysize 4096 -validity 365 \
               -dname "CN=TermVR Ephemeral Fork Build, OU=Android, O=gfire-sigs" \
-              -storepass "${SIGNING_PASS}" \
-              -keypass "${SIGNING_PASS}"
+              -storepass:env SIGNING_PASS \
+              -keypass:env SIGNING_PASS
           fi
 
           "${APKSIGNER}" sign \
@@ -278,6 +283,10 @@ jobs:
             KEY_ALIAS="${TERMVR_RELEASE_KEY_ALIAS}"
             export SIGNING_PASS="${TERMVR_RELEASE_KEYSTORE_PASS}"
           else
+            if [ "${GITHUB_REPOSITORY}" = "gfire-sigs/TermVR" ]; then
+              echo "TERMVR_RELEASE_KEYSTORE_B64 is required for official gfire-sigs/TermVR releases" >&2
+              exit 1
+            fi
             echo "TERMVR_RELEASE_KEYSTORE_B64 is empty; generating ephemeral fallback keystore in /tmp"
             KEY_ALIAS="termvr-ephemeral"
             export SIGNING_PASS="termvr-ephemeral-$(date +%s)-$$"
@@ -286,8 +295,8 @@ jobs:
               -alias "${KEY_ALIAS}" \
               -keyalg RSA -keysize 4096 -validity 365 \
               -dname "CN=TermVR Ephemeral Fork Build, OU=Android, O=gfire-sigs" \
-              -storepass "${SIGNING_PASS}" \
-              -keypass "${SIGNING_PASS}"
+              -storepass:env SIGNING_PASS \
+              -keypass:env SIGNING_PASS
           fi
           printf '%s' "${SIGNING_PASS}" > "${PASS_FILE}"
 
