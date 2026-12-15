@@ -1,0 +1,4 @@
+TermVR 0.41.10012026120704 upgrades the embedded gvx runtime to v0.41.10012026120704 (391a90bd6990).
+- Fixes nested systrap crashes and hangs when the host kernel seals pages in the usertrap address window (gvx#537).
+- Hardens systrap Unmap and sub-block mapping around host-sealed pages and makes usertrap allocation fail closed.
+- Improves fatal-signal exit logging for init processes in gvx.

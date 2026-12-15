@@ -6,7 +6,22 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.41.10002026120704`.
+This section tracks changes staged on `main` after `0.41.10012026120704`.
+
+---
+
+## [0.41.10012026120704]
+
+This patch release (`versionCode` `304100010`) upgrades `gvx` to `v0.41.10012026120704` (`391a90bd6990`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible. `TermVR` supersedes checkpoints saved by earlier `gvx` releases and starts a clean cold boot on first launch.
+
+### Runtime upgrade to `gvx` `v0.41.10012026120704`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.41.10002026120704` to `v0.41.10012026120704` (`391a90bd6990`). This upgrade fixes nested `systrap` crashes and hangs caused by host-sealed `[usertrap]` pages and hardens `systrap` unmap, sub-block, and fail-closed `usertrap` handling.
+
+- Bundled `gvx` `v0.41.10012026120704` (`391a90bd6990`, including `gvx#537`).
+- Handled host-sealed `[usertrap]` pages in nested `systrap` via lock-free `sealedHolesSnapshot`, sealed-hole-aware `subprocess.Unmap` and sub-block overlap rejection, pre-switch `UnpatchSyscalls` for restored snapshots, and fail-closed `loadUsertrap` (`gvx#537`).
+- Logged fatal PID 1 signal exits in `collectKernelExitStatus` (`gvx#537`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.41.10012026120704`.
 
 ---
 
