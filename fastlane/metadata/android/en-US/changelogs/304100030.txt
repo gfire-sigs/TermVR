@@ -1,0 +1,4 @@
+TermVR 0.41.10032026120704 upgrades the embedded gvx runtime to v0.41.10032026120704 (09e2cb2c0ff2).
+- Disables amd64 usertrap patching under detected gVisor hosts and adds GVX_SYSTRAP_DISABLE_SYSCALL_PATCHING (gvx#542).
+- Restores 13 Linux 6.18 io_uring engine parity behaviors covering register, timeout, cancel, and 16 KiB bounds (gvx#534, gvx#539).
+- Fixes a control-API startup race on live memory limits and adds android/arm64 CI coverage (gvx#543, gvx#550).

@@ -6,13 +6,30 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.41.10022026120704`.
+This section tracks changes staged on `main` after `0.41.10032026120704`.
+
+---
+
+## [0.41.10032026120704]
+
+This patch release (`versionCode` `304100030`) upgrades `gvx` to `v0.41.10032026120704` (`09e2cb2c0ff2`) and supersedes unpublished tag `v0.41.10022026120704`. All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible. `TermVR` supersedes checkpoints saved by earlier `gvx` releases and starts a clean cold boot on first launch.
+
+### Runtime upgrade to `gvx` `v0.41.10032026120704`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.41.10012026120704` to `v0.41.10032026120704` (`09e2cb2c0ff2`). This upgrade disables `amd64` `usertrap` syscall patching under detected gVisor hosts, fixes 13 Linux 6.18 `io_uring` engine behaviors, fixes a control-API startup memory-guard ordering race, and adds `android/arm64` runtime CI coverage.
+
+- Bundled `gvx` `v0.41.10032026120704` (`09e2cb2c0ff2`, including `gvx#534`, `gvx#538`, `gvx#539`, `gvx#542`, `gvx#543`, `gvx#547`, `gvx#549`, and `gvx#550`).
+- Disabled `amd64` `usertrap` patching under detected gVisor host kernels and added tri-state `GVX_SYSTRAP_DISABLE_SYSCALL_PATCHING` while keeping `vsyscall` emulation and checkpoint restore unpatching active (`gvx#542`, `gvx#538`).
+- Restored 13 Linux 6.18 `io_uring` engine parity behaviors covering `ClearSpuriousInterrupt`, NULL register arguments across all register opcodes, 16 KiB `guestLen` mapping bounds, timeout update clock and limit handling, signal-safe `FILES_UPDATE`, uncancellable deferred drain/link requests, and `ASYNC_CANCEL_ALL` counts (`gvx#534`, `gvx#539`).
+- Initialized the control-API memory guard and `liveMemoryLimit` before releasing startup `opMu`, preventing zero-limit stats samples and startup update races (`gvx#550`).
+- Added `android/arm64` runtime test coverage in `gvx` CI and aligned `gvx` macOS release toolchain pins and `k3s` E2E endpoint synchronization (`gvx#543`, `gvx#547`, `gvx#549`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.41.10032026120704`.
 
 ---
 
 ## [0.41.10022026120704]
 
-This patch release (`versionCode` `304100020`) upgrades `gvx` to `v0.41.10022026120704` (`549af05b30ce`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible. `TermVR` supersedes checkpoints saved by earlier `gvx` releases and starts a clean cold boot on first launch.
+Superseded before release publication by `0.41.10032026120704`. This tag (`versionCode` `304100020`) upgrades `gvx` to `v0.41.10022026120704` (`549af05b30ce`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible. `TermVR` supersedes checkpoints saved by earlier `gvx` releases and starts a clean cold boot on first launch.
 
 ### Runtime upgrade to `gvx` `v0.41.10022026120704`
 
