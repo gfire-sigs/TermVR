@@ -6,7 +6,24 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.41.10032026120704`.
+This section tracks changes staged on `main` after `0.41.10042026120704`.
+
+---
+
+## [0.41.10042026120704]
+
+This patch release (`versionCode` `304100040`) upgrades `gvx` to `v0.41.10042026120704` (`77e944fcfd46`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible. `TermVR` supersedes checkpoints saved by earlier `gvx` releases and starts a clean cold boot on first launch.
+
+### Runtime upgrade to `gvx` `v0.41.10042026120704`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.41.10032026120704` to `v0.41.10042026120704` (`77e944fcfd46`). This upgrade fixes `AF_PACKET` `sockaddr_ll` and `PACKET_RX_RING` metadata, enables gratuitous ARP updates for neighbors, wires `drop_gratuitous_arp`, and stabilizes stall tests in `pkg/oci`.
+
+- Bundled `gvx` `v0.41.10042026120704` (`77e944fcfd46`, including `gvx#551`, `gvx#552`, and `gvx#553`).
+- Populated Linux `AF_PACKET` `sockaddr_ll` metadata and `socklen_t` for `getsockname(2)`, `recvfrom(2)`, and `PACKET_RX_RING` without holding `Stack.mu` inside `DeliverLinkPacket` (`gvx#551`, `gvx#545`).
+- Enforced Linux `packet_snd()` length checks and `SOCK_DGRAM` destination MAC validation in `AF_PACKET` `SendMsg` (`gvx#551`, `gvx#545`).
+- Updated existing neighbor entries on gratuitous ARP requests and replies while enforcing `drop_gratuitous_arp`, `arp_accept=0`, and proxy ARP guards (`gvx#552`, `gvx#546`).
+- Stabilized `TestRegistryClientFailsWhenTheBodyStalls` in `pkg/oci` by lowering the idle timeout after the initial blob read (`gvx#553`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.41.10042026120704`.
 
 ---
 

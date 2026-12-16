@@ -1,0 +1,4 @@
+TermVR 0.41.10042026120704 upgrades the embedded gvx runtime to v0.41.10042026120704 (77e944fcfd46).
+- Fixes AF_PACKET sockaddr_ll metadata and PACKET_RX_RING headers for tools such as arping (gvx#551).
+- Updates existing neighbor entries on gratuitous ARP and enforces drop_gratuitous_arp (gvx#552).
+- Stabilizes the OCI blob stall test in pkg/oci for loaded CI runners (gvx#553).
