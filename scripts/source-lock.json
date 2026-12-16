@@ -2,8 +2,8 @@
   "schema_version": 1,
   "termvr": {
     "app_revision": 0,
-    "version_name": "0.41.10012026120704",
-    "version_code": 304100010
+    "version_name": "0.41.10022026120704",
+    "version_code": 304100020
   },
   "toolchains": {
     "jdk": "17",
@@ -20,8 +20,8 @@
   "sources": {
     "gvx": {
       "repository": "https://github.com/gfire-sigs/gvx.git",
-      "tag": "v0.41.10012026120704",
-      "commit": "391a90bd6990f61388d39a7698927f3f1516ba9b",
+      "tag": "v0.41.10022026120704",
+      "commit": "549af05b30ce88ba6fbb85524c9b0e6971770b90",
       "spdx_license": "Apache-2.0",
       "artifact": "librungvx.so"
     },

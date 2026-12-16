@@ -6,7 +6,23 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.41.10012026120704`.
+This section tracks changes staged on `main` after `0.41.10022026120704`.
+
+---
+
+## [0.41.10022026120704]
+
+This patch release (`versionCode` `304100020`) upgrades `gvx` to `v0.41.10022026120704` (`549af05b30ce`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible. `TermVR` supersedes checkpoints saved by earlier `gvx` releases and starts a clean cold boot on first launch.
+
+### Runtime upgrade to `gvx` `v0.41.10022026120704`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.41.10012026120704` to `v0.41.10022026120704` (`549af05b30ce`). This upgrade disables `amd64` `usertrap` syscall patching under detected gVisor hosts, fixes five Linux 6.18 `io_uring` engine behaviors, and adds `android/arm64` runtime CI coverage.
+
+- Bundled `gvx` `v0.41.10022026120704` (`549af05b30ce`, including `gvx#534`, `gvx#538`, `gvx#542`, and `gvx#543`).
+- Disabled `amd64` `usertrap` patching under detected gVisor host kernels and added tri-state `GVX_SYSTRAP_DISABLE_SYSCALL_PATCHING` while keeping `vsyscall` emulation and checkpoint restore unpatching active (`gvx#542`).
+- Restored five Linux 6.18 `io_uring` engine parity behaviors covering `ClearSpuriousInterrupt`, NULL register arguments, 16 KiB `guestLen` mapping bounds, dual timeout-update flags, and drained request files (`gvx#534`).
+- Added `android/arm64` runtime test coverage in `gvx` CI through the glibc loader (`gvx#543`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.41.10022026120704`.
 
 ---
 
