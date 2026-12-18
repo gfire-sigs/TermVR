@@ -6,7 +6,22 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.41.10042026120704`.
+This section tracks changes staged on `main` after `0.41.10052026121400`.
+
+---
+
+## [0.41.10052026121400]
+
+This patch release (`versionCode` `304100050`) upgrades `gvx` to `v0.41.10052026121400` (`755c432b8f5f`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible. `TermVR` supersedes checkpoints saved by earlier `gvx` releases and starts a clean cold boot on first launch.
+
+### Runtime upgrade to `gvx` `v0.41.10052026121400`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.41.10042026120704` to `v0.41.10052026121400` (`755c432b8f5f`). This upgrade syncs upstream gVisor to `release-20261214.0` (`6ef94a75066d`) and clamps TCP receive buffers in proportion to sandbox memory.
+
+- Bundled `gvx` `v0.41.10052026121400` (`755c432b8f5f`, including `gvx#555`).
+- Synced upstream gVisor from `release-20261207.4` (`be2bd80cce`) to `release-20261214.0` (`6ef94a75066d`, 27 upstream commits) across `netstack`, `tcpip`, `erofs`, `gofer`, `tmpfs`, `iouringfs`, `lisafs`, and `nvproxy` (`gvx#555`).
+- Ported memory-proportional TCP receive buffer clamping (`min(max(mem/128, 4 MiB), 32 MiB)`) to `netbackend.StackOptions.MemoryBytes` and persisted `memoryBytes` in `guestNetnsCreator` (`gvx#555`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.41.10052026121400`.
 
 ---
 

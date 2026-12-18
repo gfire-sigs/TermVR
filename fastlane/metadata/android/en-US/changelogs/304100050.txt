@@ -1,0 +1,3 @@
+TermVR 0.41.10052026121400 upgrades the embedded gvx runtime to v0.41.10052026121400 (755c432b8f5f).
+- Syncs upstream gVisor from release-20261207.4 to release-20261214.0 across netstack, tcpip, erofs, gofer, tmpfs, iouringfs, lisafs, and nvproxy (gvx#555).
+- Clamps TCP receive buffers in proportion to sandbox memory and persists the limit for guest network namespaces (gvx#555).
