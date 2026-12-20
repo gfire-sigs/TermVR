@@ -6,7 +6,24 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.41.10052026121400`.
+This section tracks changes staged on `main` after `0.42.10012026121400`.
+
+---
+
+## [0.42.10012026121400]
+
+This release (`versionCode` `304200010`) upgrades `gvx` to `v0.42.10012026121400` (`14e729cb7790`). All existing container profiles, workspaces, and persistent `ext4lite` volumes remain compatible. `TermVR` supersedes checkpoints saved by earlier `gvx` releases and starts a clean cold boot on first launch.
+
+### Runtime upgrade to `gvx` `v0.42.10012026121400`
+
+The embedded `librungvx.so` runtime advances from `gvx` `v0.41.10052026121400` to `v0.42.10012026121400` (`14e729cb7790`). This upgrade adds pre-4.11 Linux `hostfs` fallback, wires opt-in `io_uring` syscalls, and extends NAT networking with extra DNS stubs and packet-link NICs.
+
+- Bundled `gvx` `v0.42.10012026121400` (`14e729cb7790`, including `gvx#541`, `gvx#548`, `gvx#559`, `gvx#560`, `gvx#561`, and `gvx#563`).
+- Added a `hostfs` `fstatat` and `fstat` fallback after `statx` returns `ENOSYS` on pre-4.11 Linux kernels (`gvx#541`).
+- Wired `io_uring_setup`, `io_uring_enter`, and `io_uring_register` behind an opt-in switch (`-io-uring`) with two-phase checkpoint quiesce (`gvx#548`).
+- Refused `io_uring` file descriptors in `SCM_RIGHTS` with `EINVAL` to match Linux v6.18 `scm_fp_copy` (`gvx#561`).
+- Added extra in-guest NAT DNS stub listeners (`--dns-stub`), lowercase `/etc/hosts` aliases, and extra L3 packet-link NICs (`--link-nic`) across run and restore (`gvx#559`, `gvx#560`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and bundled license notices to `v0.42.10012026121400`.
 
 ---
 

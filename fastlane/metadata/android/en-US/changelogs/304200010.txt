@@ -1,0 +1,4 @@
+TermVR 0.42.10012026121400 upgrades the embedded gvx runtime to v0.42.10012026121400 (14e729cb7790).
+- Adds pre-4.11 Linux hostfs fstatat fallback for older Android kernels (gvx#541).
+- Wires opt-in io_uring syscalls and returns EINVAL for ring FDs in SCM_RIGHTS (gvx#548, gvx#561).
+- Adds extra NAT DNS stub listeners, lowercase /etc/hosts aliases, and extra L3 packet-link NICs (gvx#559, gvx#560).
