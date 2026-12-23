@@ -1,2 +1,4 @@
-TermVR 0.43.10022026122300 aligns with upstream gvx v0.43.10022026122300.
-- Updated pinned gvx runtime commit to fc672a10f471.
+TermVR 0.43.10022026122300 upgrades gvx to v0.43.10022026122300 (fc672a10f471) with upstream gVisor release-20261223.0.
+- inotify_add_watch(2) read checks and Landlock truncate enforcement across guest filesystems.
+- Two-phase veth/netstack checkpointing, streaming tun reads, and NETLINK_NETFILTER batch acks.
+- Discards older checkpoints on first launch; container profiles and ext4lite volumes stay intact.

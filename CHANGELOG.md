@@ -6,7 +6,23 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.43.10012026121400`.
+This section tracks changes staged on `main` after `0.43.10022026122300`.
+
+---
+
+## [0.43.10022026122300]
+
+Upgrades the bundled `librungvx.so` runtime from `v0.43.10012026121400` to `v0.43.10022026122300` (`fc672a10f471`, `gvx#652`, versionCode 304300020), pulling in upstream gVisor `release-20261223.0` (`2f1afbf170ab`, 246 commits).
+
+Upstream checkpoint state schemas changed in this gVisor release, so TermVR discards checkpoints saved by older gvx builds and cold boots on first launch. Container profiles, workspaces, and ext4lite volumes stay intact.
+
+- `inotify_add_watch(2)` checks read permissions and validates `IN_MASK_CREATE` / `IN_MASK_ADD` flags across hostfs, ext4lite, rpcfs, and upstream filesystems.
+- Landlock `LANDLOCK_ACCESS_FS_TRUNCATE` enforcement on `truncate(2)` and `ftruncate(2)`.
+- Drops the temporary `NoMadvFree` Linux Sentry seccomp workaround now that upstream restores unconditional `MADV_DONTNEED`.
+- Two-phase veth and netstack checkpoint/restore across root and child network namespaces.
+- Streaming `tun` reads (`TUN_PKT_STRIP` on truncation, `EFAULT` on partial header copies) and write size checks.
+- `NETLINK_NETFILTER` batch ack and error delivery.
+- Guest clock calibration switched to seqcount.
 
 ---
 
