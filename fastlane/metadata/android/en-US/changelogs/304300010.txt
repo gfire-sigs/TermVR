@@ -1,2 +1,4 @@
-TermVR 0.43.10012026121400 aligns with upstream gvx v0.43.10012026121400.
-- Updated pinned gvx runtime commit to 9a56dbbdcfa7.
+TermVR 0.43.10012026121400 upgrades the embedded gvx runtime to v0.43.10012026121400 (9a56dbbdcfa7).
+- Fixes Sentry panics on iptables/ip6tables after restore or in child namespaces (gvx#651).
+- Fixes child-netns TCP restore deadlocks and drains DNS/WireGuard state on checkpoint (gvx#637, gvx#643, gvx#644).
+- Configures IPv6 ::1 on guest lo, adds RTN_LOCAL routing, and guards against s2idle clock jumps (gvx#564, gvx#567, gvx#568).
