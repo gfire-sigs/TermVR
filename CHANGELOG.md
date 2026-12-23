@@ -6,7 +6,26 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.42.10012026121400`.
+This section tracks changes staged on `main` after `0.43.10012026121400`.
+
+---
+
+## [0.43.10012026121400]
+
+This release (`versionCode` `304300010`) upgrades `gvx` to `v0.43.10012026121400` (`9a56dbbdcfa7`). Existing container profiles, workspaces, and `ext4lite` volumes stay compatible. `TermVR` supersedes checkpoints from earlier `gvx` releases and cold boots on first launch.
+
+### Runtime upgrade to `gvx` `v0.43.10012026121400`
+
+The bundled `librungvx.so` runtime advances from `gvx` `v0.42.10012026121400` to `v0.43.10012026121400` (`9a56dbbdcfa7`). This update fixes `iptables` panics on restore, TCP restore deadlocks in child namespaces, and clock jumps after suspend. It also adds IPv6 loopback and `RTN_LOCAL` routing.
+
+- Fixed a Sentry panic when guests query `iptables` or `ip6tables` after restore, in child network namespaces, or with `NetRaw` disabled (`gvx#651`).
+- Scoped restore wait groups for TCP per stack to fix deadlocks in child namespaces and concurrent restores (`gvx#637`).
+- Paused netstack timers across child stacks and drained pending DNS and WireGuard operations before saving checkpoints (`gvx#643`, `gvx#644`).
+- Configured `::1/128` on guest `lo` alongside `127.0.0.1/8`, including after checkpoint restore (`gvx#568`).
+- Added `RTN_LOCAL` routes in netlink and policy routing, kept packet marks on loopback delivery, and honored `SO_BINDTODEVICE` during route lookups (`gvx#567`).
+- Guarded guest monotonic clocks against timestamp jumps when Linux resumes from `s2idle` (`gvx#564`).
+- Preserved literal backslashes in `fs.import` tar paths on Linux mounts and returned `EINVAL` on `rpcfs` (`gvx#569`).
+- Updated `CheckpointController.DEFAULT_GVX_VERSION`, `scripts/source-lock.json`, `gradle/libs.versions.toml`, `fdroid/dev.gfire.termvr.yml`, and license notices to `v0.43.10012026121400`.
 
 ---
 
