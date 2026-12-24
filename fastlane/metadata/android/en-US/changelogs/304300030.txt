@@ -1,0 +1,4 @@
+Frozen containers from older versions cold boot after this update.
+Your profiles, workspaces, persistent roots and named volumes stay intact. Save any work held only in memory before updating.
+
+The new gvx runtime supports mount_setattr, keeps network settings tied to the namespace that opened them, and fixes TCP listener locking.
