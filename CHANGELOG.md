@@ -6,7 +6,19 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.43.10022026122300`.
+This section tracks changes staged on `main` after `0.43.10032026122400`.
+
+---
+
+## [0.43.10032026122400]
+
+Frozen containers from older versions cold boot after this update. The new runtime can't restore their checkpoints. Container profiles, workspaces, persistent roots and named `ext4lite` volumes stay intact. Unsaved process state is lost.
+
+TermVR bundles `librungvx.so` from `gvx` `v0.43.10032026122400` (`3d50ceffad3b`, `gvx#654`, versionCode 304300030), up from `v0.43.10022026122300`. This tracks gVisor `release-20261224.0` (`06fa0e486e`).
+
+- Guest programs can use `mount_setattr(2)`. A read-only switch can't interrupt file creation or truncation on `hostfs`, `ext4lite` or `rpcfs`.
+- Open forwarding, `rp_filter` and bridge netfilter settings under `/proc/sys/net` keep using the opener's network namespace. Per-link settings still use the root namespace.
+- TCP listeners use the updated locking rules. TCP senders track D-SACK reports per connection.
 
 ---
 
