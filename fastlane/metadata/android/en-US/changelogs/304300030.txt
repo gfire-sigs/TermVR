@@ -1,0 +1,2 @@
+TermVR 0.43.10032026122400 aligns with upstream gvx v0.43.10032026122400.
+- Updated pinned gvx runtime commit to 3d50ceffad3b.
