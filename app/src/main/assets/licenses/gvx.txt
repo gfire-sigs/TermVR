@@ -1,6 +1,6 @@
-gvx User-Space Linux Sandbox (v0.44.10002026122500)
+gvx User-Space Linux Sandbox (v0.44.10012026122600)
 Repository: https://github.com/gfire-sigs/gvx
-Commit: eaaa596ff631d0f2beb7d0b4659baf7fa8081085
+Commit: 6bf3a313680082ce52463b233deeb8f249e685f7
 
                                  Apache License
                            Version 2.0, January 2004
