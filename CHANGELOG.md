@@ -6,7 +6,25 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.43.10032026122400`.
+This section tracks changes staged on `main` after `0.44.10002026122500`.
+
+---
+
+## [0.44.10002026122500]
+
+Frozen containers from older versions will cold boot after this update because `io_uring` checkpoint state changed. Container profiles, workspaces, persistent roots, and named `ext4lite` volumes stay intact, though any unsaved in-memory process state is discarded.
+
+TermVR bundles `librungvx.so` from `gvx` `v0.44.10002026122500` (`eaaa596ff631`, versionCode `304400000`), up from `v0.43.10032026122400`. This tracks gVisor `release-20261225.0` (`b1507870c4`).
+
+- Fixed per-link `/proc/sys/net/{ipv4,ipv6}/conf/<link>` lookups so they use the opener's network namespace instead of the root namespace, keeping that namespace and link binding on open files.
+- Fixed stale `stat` attributes in `hostfs` when a host file reuses a deleted inode number (for example during `git checkout`).
+- Added POSIX ACL support (`system.posix_acl_access` and `system.posix_acl_default`) on `ext4lite` volumes, including directory inheritance and `chmod` mask updates.
+- Registered the remaining planned opt-in `io_uring` opcodes (0 through 62 except `URING_CMD` and `RECV_ZC`), rejected `O_PATH` descriptors with `EBADF` in both registration and normal SQEs, fixed `IORING_REGISTER_SYNC_CANCEL` argument validation and result counts, and stopped taking the task-set lock when waking an exited submitter.
+- Sized in-memory `tmpfs` mounts to the larger of host RAM or `-memory` instead of reporting 8.0 EiB in `statfs`.
+- Returned `ENOENT` before `EACCES` for missing paths on `overlay`, `hostfs`, and `ext4lite`.
+- Populated `SO_PEERCRED` on connected `SOCK_SEQPACKET` Unix sockets.
+- Added `CLOCK_REALTIME_ALARM` and `CLOCK_BOOTTIME_ALARM` support in `timerfd_create` when the caller has `CAP_WAKE_ALARM`.
+- Allowed `GVX_STRACE` to take a comma-separated list of syscall names.
 
 ---
 
