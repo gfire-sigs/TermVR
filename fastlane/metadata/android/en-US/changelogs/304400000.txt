@@ -1,0 +1,4 @@
+Frozen containers from older versions cold boot after this update.
+Your profiles, workspaces, persistent roots, and named volumes stay intact. Save any work held only in memory before updating.
+
+The new gvx runtime adds POSIX ACLs on ext4lite, fixes per-link netns sysctls and reused hostfs inodes, and finishes the planned io_uring opcodes.
