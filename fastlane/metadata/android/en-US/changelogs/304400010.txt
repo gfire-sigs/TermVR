@@ -1,0 +1,4 @@
+Frozen containers from older versions cold boot after this update.
+Your profiles, workspaces, persistent roots, and named volumes stay intact. Save any work held only in memory before updating.
+
+The updated gvx runtime tracks gVisor release-20261226.0: cloned tasks inherit scheduler, I/O priority, and NUMA memory policies, and Android realtime scheduler switches no longer leak stale policies to child tasks.

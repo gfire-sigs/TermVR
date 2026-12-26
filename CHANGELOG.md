@@ -6,7 +6,18 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.44.10002026122500`.
+This section tracks changes staged on `main` after `0.44.10012026122600`.
+
+---
+
+## [0.44.10012026122600]
+
+Upgrading to this build cold boots frozen containers. TermVR drops saved checkpoints on any `gvx` version bump, so unsaved in-memory state is lost. Profiles, workspaces, persistent roots, and named volumes stay untouched.
+
+Bundles `librungvx.so` from `gvx` `v0.44.10012026122600` (`6bf3a3136800`, versionCode 304400010), tracking gVisor `release-20261226.0` (`07529b78c8`).
+
+- Child processes and threads inherit the parent's scheduler policy, I/O priority, and NUMA memory policy on `clone`.
+- Switching a thread to `SCHED_FIFO` or `SCHED_RR` on Android clears any earlier `SCHED_BATCH` or `SCHED_IDLE` policy before future forks.
 
 ---
 
