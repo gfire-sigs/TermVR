@@ -6,7 +6,15 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.44.10012026122600`.
+This section tracks changes staged on `main` after `0.44.10022026122600`.
+
+---
+
+## [0.44.10022026122600]
+
+This update bumps the bundled `librungvx.so` runtime to `gvx` `v0.44.10022026122600` (`1e186b77fe9e`, versionCode 304400020). Because TermVR discards checkpoints whenever the runtime version changes, frozen containers will cold boot on first launch. Profiles, workspaces, persistent roots, and named volumes stay on disk.
+
+- Backing memfds on Linux and Android now set `MFD_CLOEXEC` at creation. Child processes no longer inherit them across `exec`.
 
 ---
 

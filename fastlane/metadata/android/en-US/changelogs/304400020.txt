@@ -1,0 +1,4 @@
+Frozen containers from older versions cold boot after this update.
+Profiles, workspaces, persistent roots, and named volumes stay on disk. Save any work held only in memory before updating.
+
+Bundles gvx v0.44.10022026122600, setting MFD_CLOEXEC on backing memfds so child processes do not inherit them across exec.
