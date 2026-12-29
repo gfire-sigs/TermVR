@@ -6,7 +6,15 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.44.10022026122600`.
+This section tracks changes staged on `main` after `0.45.10002026122600`.
+
+---
+
+## [0.45.10002026122600]
+
+Save your work before updating. Frozen containers restart from disk because the new runtime can't restore their checkpoints. The update keeps your profiles, workspaces, persistent roots, and named volumes.
+
+The bundled `gvx` runtime is now `v0.45.10002026122600`. It fixes `io_uring` buffer cloning, multishot polling, and terminal opens from worker threads.
 
 ---
 

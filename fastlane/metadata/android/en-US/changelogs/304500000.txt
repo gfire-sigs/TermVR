@@ -1,0 +1,3 @@
+Save any work held only in memory before updating. Frozen containers will cold boot on their next start. Profiles, workspaces, persistent roots, and named volumes stay on disk.
+
+TermVR now bundles gvx v0.45.10002026122600 with fixes for io_uring buffer cloning, multishot polling, and terminal access.
