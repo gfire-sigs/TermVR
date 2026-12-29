@@ -6,7 +6,15 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.45.10002026122600`.
+This section tracks changes staged on `main` after `0.45.10012026122900`.
+
+---
+
+## [0.45.10012026122900]
+
+Save your work and shut down running containers before updating. Frozen containers start from disk on their next launch. Profiles, workspaces, persistent roots and named volumes stay on disk, but unsaved work in memory is lost.
+
+TermVR now bundles `gvx` `v0.45.10012026122900` with gVisor `release-20261229.0`. The runtime fixes a crash when removing an empty kernel directory without a mount namespace. The new cgroup layout is incompatible with older checkpoints.
 
 ---
 

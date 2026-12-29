@@ -1,0 +1,3 @@
+Save your work before updating. Frozen containers restart from disk because the new runtime can't restore older checkpoints. Your profiles, workspaces, persistent roots and named volumes stay on disk.
+
+Updated gvx to v0.45.10012026122900. This fixes a crash when the runtime removes an empty kernel directory without a mount namespace.
