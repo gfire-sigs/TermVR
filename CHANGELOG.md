@@ -12,7 +12,7 @@ This section tracks changes staged on `main` after `0.45.10032026122900`.
 
 ## [0.45.10032026122900]
 
-Before updating, resume frozen containers and copy important files to `/workspace` or a mounted persistent volume. TermVR starts containers from disk with the new runtime. It won't restore the old memory snapshot, so changes in the default in-memory root are lost.
+Before updating, resume frozen containers and copy important files to the default host-backed `/workspace` or a mounted persistent volume. If you mounted CoW Scratch (RAM) at `/workspace`, use a different persistent location. TermVR starts containers from disk with the new runtime. Changes in the default in-memory root and scratch mounts are lost.
 
 TermVR now uses `gvx` `v0.45.10032026122900`. Starting containers repeatedly no longer fills the session keyring quota with unused keys. Apps that list network interfaces now get the full list even when a container has many virtual links.
 

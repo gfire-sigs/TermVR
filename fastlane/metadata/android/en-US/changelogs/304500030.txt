@@ -1,3 +1,3 @@
-Before updating, resume frozen containers and copy important files to /workspace or a mounted persistent volume. Containers restart from disk. Changes in the default in-memory root are lost.
+Before updating, resume frozen containers and copy important files to the default host-backed /workspace or a persistent volume. If /workspace uses CoW Scratch (RAM), save elsewhere. Containers restart from disk and lose changes in the in-memory root and scratch mounts.
 
 gvx v0.45.10032026122900 fixes a quota error after repeated container starts. Apps can now list all network interfaces in containers with many virtual links.
