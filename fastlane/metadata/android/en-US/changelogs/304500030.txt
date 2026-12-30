@@ -1,0 +1,3 @@
+Before updating, resume frozen containers and copy important files to /workspace or a mounted persistent volume. Containers restart from disk. Changes in the default in-memory root are lost.
+
+gvx v0.45.10032026122900 fixes a quota error after repeated container starts. Apps can now list all network interfaces in containers with many virtual links.
