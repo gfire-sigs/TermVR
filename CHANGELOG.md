@@ -6,7 +6,15 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.45.10032026122900`.
+This section tracks changes staged on `main` after `0.45.10042026122900`.
+
+---
+
+## [0.45.10042026122900]
+
+**Resume frozen containers before updating.** Copy important files to a persistent volume or the default host-backed `/workspace`. If `/workspace` uses CoW Scratch (RAM), choose another persistent location. This update cannot restore older memory snapshots. Changes in the in-memory root and scratch mounts disappear on restart.
+
+TermVR bundles `gvx` `v0.45.10042026122900`, a security update for asynchronous I/O and file mappings. Existing profiles and persistent volumes remain usable.
 
 ---
 
