@@ -1,0 +1,3 @@
+Resume frozen containers before updating. Copy important files to a persistent volume or the default host-backed /workspace. If /workspace uses CoW Scratch (RAM), save elsewhere. Older snapshots cannot be restored. Changes in the in-memory root and scratch mounts are lost on restart.
+
+Includes the gvx v0.45.10042026122900 security update for asynchronous I/O and file mappings.
