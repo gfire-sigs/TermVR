@@ -1,0 +1,3 @@
+Resume frozen containers before updating. Save files to a persistent volume or the default host-backed /workspace. If /workspace uses CoW Scratch (RAM), save elsewhere. Older checkpoints won't load. A cold start discards changes in the in-memory root and scratch mounts.
+
+With gvx v0.46.10022026122900, containers below their memory limit need fewer memory scans. Synchronous writes to a full named volume now flush the part reported as written.
