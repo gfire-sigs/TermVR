@@ -1,0 +1,3 @@
+Resume frozen containers before updating. Save files from the in-memory root or CoW Scratch to a persistent volume. TermVR starts containers from disk when the runtime changes.
+
+This update uses gvx v0.46.10032026123100 and gVisor release-20261231.0. Guest mounts of proc, sysfs, cgroups and mqueue now check permissions in the namespace that owns the resource.

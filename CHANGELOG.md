@@ -6,7 +6,15 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.46.10022026122900`.
+This section tracks changes staged on `main` after `0.46.10032026123100`.
+
+---
+
+## [0.46.10032026123100]
+
+TermVR updates `gvx` to `v0.46.10032026123100`, based on gVisor `release-20261231.0`. A process inside a container now needs permission in the namespace that owns the resource to mount proc, sysfs, cgroups or mqueue.
+
+TermVR starts containers from disk when the runtime version changes. Resume frozen containers before updating and copy files from the in-memory root or CoW Scratch to a persistent volume.
 
 ---
 
