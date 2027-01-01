@@ -6,7 +6,15 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.46.10012026122900`.
+This section tracks changes staged on `main` after `0.46.10022026122900`.
+
+---
+
+## [0.46.10022026122900]
+
+**Before updating from `0.46.10012026122900`, resume frozen containers and copy any files you need out of RAM.** Use a persistent volume or the default host-backed `/workspace`, not a CoW Scratch mount. TermVR starts from disk because the new runtime can't load older checkpoints.
+
+With `gvx` `v0.46.10022026122900`, containers below their memory limit need fewer memory scans. When a named volume runs out of space, synchronous writes now flush the part of the file they report as written.
 
 ---
 
