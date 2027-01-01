@@ -1,0 +1,3 @@
+Resume frozen containers before updating. Save files to a persistent volume or the default host-backed /workspace. If /workspace uses CoW Scratch (RAM), save elsewhere. Containers restart from disk and lose changes in the in-memory root and scratch mounts.
+
+With gvx v0.46.10002026122900, apps can release unused pages from shared memory files without closing or shrinking those files.
