@@ -6,15 +6,15 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.46.10002026122900`.
+This section tracks changes staged on `main` after `0.46.10012026122900`.
 
 ---
 
-## [0.46.10002026122900]
+## [0.46.10012026122900]
 
 Before updating, resume frozen containers and save important files to a persistent volume or the default host-backed `/workspace`. If you use CoW Scratch (RAM) at `/workspace`, save elsewhere. TermVR restarts containers from disk when the runtime version changes. Files in the in-memory root or a scratch mount won't survive that restart.
 
-With `gvx` `v0.46.10002026122900`, guest apps can release unused pages from shared memory files without shrinking them. This helps programs that keep large memory pools open between jobs.
+With `gvx` `v0.46.10012026122900`, guest apps can release unused pages from shared memory files without shrinking them. This helps programs that keep large memory pools open between jobs.
 
 ---
 
