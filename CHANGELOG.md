@@ -6,7 +6,15 @@ This file records notable user-visible, build, and release changes across `TermV
 
 ## [Unreleased]
 
-This section tracks changes staged on `main` after `0.46.10032026123100`.
+This section tracks changes staged on `main` after `0.46.10042026123100`.
+
+---
+
+## [0.46.10042026123100]
+
+**Back up important volumes before updating.** Resume frozen containers and move files from RAM-backed mounts to persistent storage. TermVR restarts containers from disk when the runtime changes.
+
+`gvx` `v0.46.10042026123100` fixes a crash recovery bug that could lose files on a named volume after a large allocation or deletion. It can't recover data already overwritten. Apps using private file mappings no longer read stale pages after truncating a file.
 
 ---
 

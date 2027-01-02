@@ -1,0 +1,3 @@
+Back up important volumes before updating. Resume frozen containers and save files from RAM-backed mounts to persistent storage. TermVR restarts containers from disk after a runtime update.
+
+gvx v0.46.10042026123100 fixes a crash recovery bug that could lose files after large allocations or deletions on named volumes. It also fixes stale private mappings after file truncation.
